@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedConsult Pro | Healthcare B2B Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #0a5c7f;
+            --primary-light: #e8f4f9;
+            --secondary: #d87a2d;
+            --secondary-light: #fef2e8;
+            --dark: #1a2b3c;
+            --light: #f9fbfd;
+            --gray: #6c757d;
+            --gray-light: #e9ecef;
+            --transition: all 0.3s ease;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #083d57;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #b5631f;
+        }
+
+        section {
+            padding: 80px 0;
+            scroll-margin-top: 80px; /* Pour la navigation par ancres */
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 140px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, white 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--gray);
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 400px;
+        }
+
+        #infographic-3d {
+            width: 100%;
+            height: 100%;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-member {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-member img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .team-member-info {
+            padding: 1.5rem;
+        }
+
+        .team-member-info h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .credentials {
+            background-color: var(--primary-light);
+            padding: 3rem;
+            border-radius: var(--radius);
+            margin-top: 3rem;
+        }
+
+        .credentials h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .credentials-list {
+            list-style: none;
+        }
+
+        .credentials-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .credentials-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            background-color: var(--primary-light);
+        }
+
+        .pricing-tiers {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border: 2px solid var(--secondary);
+        }
+
+        .pricing-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 1.5rem 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .pricing-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* Case Studies */
+        .case-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background-color: white;
+            border: 1px solid var(--gray-light);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .case-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .case-visual {
+            height: 200px;
+            background-color: var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-content {
+            padding: 1.5rem;
+        }
+
+        /* Interactive Chart Container */
+        .chart-container {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 3rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--gray-light);
+            border-radius: var(--radius);
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(10, 92, 127, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #2a3b4c;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content, .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+            
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animation pour les sections */
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo">Med<span>Consult</span> Pro</a>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#case-studies">Case Studies</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Strategic Healthcare Solutions for Modern Providers</h1>
+                    <p>We partner with hospital administrators, payors, and healthcare decision-makers to optimize operations, reduce costs, and improve patient outcomes through data-driven consulting.</p>
+                    <a href="#contact" class="btn">Schedule a Consultation</a>
+                    <a href="#case-studies" class="btn btn-secondary">View Case Studies</a>
+                </div>
+                <div class="hero-visual">
+                    <div id="infographic-3d"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Comprehensive solutions tailored for healthcare organizations</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Operational Efficiency</h3>
+                    <p>Streamline workflows, reduce waste, and optimize resource allocation with our data-driven operational assessments.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3>Revenue Cycle Management</h3>
+                    <p>Maximize reimbursements, reduce claim denials, and improve billing processes with our specialized financial analysis.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Clinical Program Optimization</h3>
+                    <p>Enhance patient care delivery through evidence-based clinical pathway redesign and quality improvement initiatives.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Compliance & Risk Management</h3>
+                    <p>Navigate complex healthcare regulations and mitigate organizational risk with our compliance framework audits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Transparent Pricing</h2>
+                <p>Clear engagement models tailored to your organization's needs</p>
+            </div>
+            <div class="pricing-tiers">
+                <div class="pricing-card">
+                    <h3>Starter Assessment</h3>
+                    <div class="price">$8,500<span>/project</span></div>
+                    <p>Ideal for single-department evaluations</p>
+                    <ul class="pricing-features">
+                        <li>Comprehensive department audit</li>
+                        <li>30-day implementation plan</li>
+                        <li>2 follow-up consultations</li>
+                        <li>Basic dashboard reports</li>
+                    </ul>
+                    <a href="#contact" class="btn">Get Started</a>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>Enterprise Transformation</h3>
+                    <div class="price">$42,000<span>/quarter</span></div>
+                    <p>Organization-wide optimization</p>
+                    <ul class="pricing-features">
+                        <li>Multi-department assessment</li>
+                        <li>Quarterly strategic planning</li>
+                        <li>Unlimited consultation access</li>
+                        <li>Custom interactive dashboards</li>
+                        <li>Dedicated account manager</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary">Contact Sales</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Ongoing Advisory</h3>
+                    <div class="price">$15,000<span>/month</span></div>
+                    <p>Continuous strategic partnership</p>
+                    <ul class="pricing-features">
+                        <li>Monthly strategy sessions</li>
+                        <li>Performance monitoring</li>
+                        <li>Regulatory updates</li>
+                        <li>Benchmarking analysis</li>
+                    </ul>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Chart -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Impact Visualization</h2>
+                <p>Interactive data showing our typical client outcomes</p>
+            </div>
+            <div class="chart-container">
+                <canvas id="resultsChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section id="case-studies">
+        <div class="container">
+            <div class="section-title">
+                <h2>Case Studies</h2>
+                <p>Explore our interactive portfolio of healthcare transformations</p>
+            </div>
+            <div class="case-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="operations">Operations</button>
+                <button class="filter-btn" data-filter="revenue">Revenue Cycle</button>
+                <button class="filter-btn" data-filter="clinical">Clinical</button>
+                <button class="filter-btn" data-filter="compliance">Compliance</button>
+            </div>
+            <div class="case-grid">
+                <div class="case-card" data-category="operations">
+                    <div class="case-visual" id="case1-visual"></div>
+                    <div class="case-content">
+                        <h3>Regional Hospital Workflow Redesign</h3>
+                        <p>Reduced patient wait times by 42% through emergency department process optimization.</p>
+                        <a href="#" class="btn" style="margin-top: 15px; padding: 8px 16px; font-size: 0.9rem;">View Details</a>
+                    </div>
+                </div>
+                <div class="case-card" data-category="revenue">
+                    <div class="case-visual" id="case2-visual"></div>
+                    <div class="case-content">
+                        <h3>Multi-Specialty Group Billing Overhaul</h3>
+                        <p>Increased clean claim rate from 78% to 96% within 6 months through revenue cycle transformation.</p>
+                        <a href="#" class="btn" style="margin-top: 15px; padding: 8px 16px; font-size: 0.9rem;">View Details</a>
+                    </div>
+                </div>
+                <div class="case-card" data-category="clinical">
+                    <div class="case-visual" id="case3-visual"></div>
+                    <div class="case-content">
+                        <h3>Cardiac Care Pathway Optimization</h3>
+                        <p>Improved patient outcomes by 28% through evidence-based clinical pathway redesign.</p>
+                        <a href="#" class="btn" style="margin-top: 15px; padding: 8px 16px; font-size: 0.9rem;">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (AJOUTÉE) -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About MedConsult Pro</h2>
+                <p>Trusted partners in healthcare transformation since 2010</p>
+            </div>
+            
+            <div class="about-content fade-in">
+                <div class="about-text">
+                    <h2>Our Mission & Values</h2>
+                    <p>MedConsult Pro was founded with a single mission: to empower healthcare organizations with data-driven insights that drive meaningful change. In an increasingly complex healthcare landscape, we serve as strategic partners to hospital administrators, payors, and corporate healthcare decision-makers.</p>
+                    
+                    <p>Our approach combines deep industry expertise with cutting-edge analytics to deliver solutions that are both innovative and practical. We believe that sustainable healthcare transformation requires a balance of technological sophistication and human-centered design.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="stat1">0</span>
+                            <span class="stat-label">Healthcare Partners</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="stat2">0</span>
+                            <span class="stat-label">Projects Completed</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="stat3">0</span>
+                            <span class="stat-label">Years of Experience</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-visual">
+                    <div style="background-color: var(--primary-light); border-radius: var(--radius); padding: 2rem; height: 100%;">
+                        <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Our Expertise</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                            <div style="background: white; padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow);">
+                                <i class="fas fa-award" style="color: var(--secondary); font-size: 2rem; margin-bottom: 1rem;"></i>
+                                <h4 style="font-size: 1.1rem;">Certified Experts</h4>
+                                <p style="font-size: 0.9rem;">All consultants hold advanced healthcare certifications</p>
+                            </div>
+                            <div style="background: white; padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow);">
+                                <i class="fas fa-handshake" style="color: var(--secondary); font-size: 2rem; margin-bottom: 1rem;"></i>
+                                <h4 style="font-size: 1.1rem;">Partnership Focus</h4>
+                                <p style="font-size: 0.9rem;">Long-term relationships, not just transactions</p>
+                            </div>
+                            <div style="background: white; padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow);">
+                                <i class="fas fa-chart-pie" style="color: var(--secondary); font-size: 2rem; margin-bottom: 1rem;"></i>
+                                <h4 style="font-size: 1.1rem;">Data-Driven</h4>
+                                <p style="font-size: 0.9rem;">Evidence-based recommendations with measurable outcomes</p>
+                            </div>
+                            <div style="background: white; padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow);">
+                                <i class="fas fa-user-shield" style="color: var(--secondary); font-size: 2rem; margin-bottom: 1rem;"></i>
+                                <h4 style="font-size: 1.1rem;">HIPAA Compliant</h4>
+                                <p style="font-size: 0.9rem;">Highest standards of data security and privacy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-title" style="margin-top: 5rem;">
+                <h3>Our Leadership Team</h3>
+                <p>Seasoned professionals with decades of combined healthcare experience</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Dr. Sarah Johnson">
+                    <div class="team-member-info">
+                        <h4>Dr. Sarah Johnson, MD, MBA</h4>
+                        <p>Chief Executive Officer</p>
+                        <p style="margin-top: 10px; font-size: 0.85rem;">Former hospital administrator with 15+ years in healthcare leadership.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Michael Chen">
+                    <div class="team-member-info">
+                        <h4>Michael Chen, MPH, CPA</h4>
+                        <p>Chief Financial Strategist</p>
+                        <p style="margin-top: 10px; font-size: 0.85rem;">Healthcare finance expert specializing in revenue cycle optimization.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Dr. Amanda Rodriguez">
+                    <div class="team-member-info">
+                        <h4>Dr. Amanda Rodriguez, DNP, RN</h4>
+                        <p>Clinical Operations Director</p>
+                        <p style="margin-top: 10px; font-size: 0.85rem;">Nursing executive focused on clinical pathway optimization.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="credentials fade-in">
+                <h3>Accreditations & Compliance</h3>
+                <p>We maintain the highest standards of professional certification and regulatory compliance:</p>
+                <ul class="credentials-list">
+                    <li>HIPAA Compliant Business Associate</li>
+                    <li>Certified Healthcare Financial Professional (CHFP) accredited team</li>
+                    <li>ISO 9001:2015 Certified Quality Management System</li>
+                    <li>Member of American College of Healthcare Executives (ACHE)</li>
+                    <li>Certified Professional in Healthcare Risk Management (CPHRM)</li>
+                    <li>Data Security SOC 2 Type II certified</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Ready to transform your healthcare organization? Get in touch today.</p>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="title">Job Title</label>
+                        <input type="text" id="title" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="organization">Organization</label>
+                        <input type="text" id="organization" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Interest</label>
+                        <select id="service" class="form-control" required>
+                            <option value="">Select a service</option>
+                            <option value="operations">Operational Efficiency</option>
+                            <option value="revenue">Revenue Cycle Management</option>
+                            <option value="clinical">Clinical Program Optimization</option>
+                            <option value="compliance">Compliance & Risk Management</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="form-control" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Submit Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <a href="#" class="footer-logo">Med<span>Consult</span> Pro</a>
+                    <p>Strategic healthcare consultancy specializing in data-driven solutions for hospital administrators, payors, and healthcare decision-makers.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Operational Efficiency</a></li>
+                        <li><a href="#services">Revenue Cycle Management</a></li>
+                        <li><a href="#services">Clinical Optimization</a></li>
+                        <li><a href="#services">Compliance & Risk</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#case-studies">Case Studies</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Healthcare Blvd, Suite 500</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@medconsultpro.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 MedConsult Pro. All rights reserved. | HIPAA Compliant Solutions</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Case Study Filtering
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Update active filter button
+                document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const caseCards = document.querySelectorAll('.case-card');
+                
+                caseCards.forEach(card => {
+                    if(filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Interactive Chart
+        const ctx = document.getElementById('resultsChart').getContext('2d');
+        const resultsChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Cost Reduction', 'Revenue Increase', 'Wait Time Reduction', 'Patient Satisfaction', 'Regulatory Compliance'],
+                datasets: [{
+                    label: 'Average Improvement %',
+                    data: [28, 19, 42, 31, 25],
+                    backgroundColor: [
+                        'rgba(10, 92, 127, 0.8)',
+                        'rgba(216, 122, 45, 0.8)',
+                        'rgba(10, 92, 127, 0.8)',
+                        'rgba(216, 122, 45, 0.8)',
+                        'rgba(10, 92, 127, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgb(10, 92, 127)',
+                        'rgb(216, 122, 45)',
+                        'rgb(10, 92, 127)',
+                        'rgb(216, 122, 45)',
+                        'rgb(10, 92, 127)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `${context.dataset.label}: ${context.parsed.y}%`;
+                            }
+                        }
+                    },
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 50,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // 3D Infographic Animation
+        function init3DInfographic() {
+            const container = document.getElementById('infographic-3d');
+            
+            // Create a simple 3D representation using CSS 3D transforms
+            container.innerHTML = `
+                <div style="width: 100%; height: 100%; position: relative; perspective: 1000px;">
+                    <div style="position: absolute; width: 80%; height: 60%; top: 20%; left: 10%; background: linear-gradient(135deg, #0a5c7f 0%, #0a7fa5 100%); border-radius: 12px; transform-style: preserve-3d; transform: rotateX(10deg) rotateY(-5deg); box-shadow: 0 20px 40px rgba(0,0,0,0.2); transition: transform 0.5s ease;">
+                        <div style="position: absolute; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; padding: 20px; text-align: center;">
+                            <h3 style="font-size: 1.5rem; margin-bottom: 10px;">Data-Driven Healthcare Solutions</h3>
+                            <p style="font-size: 0.9rem;">Interactive 3D visualization of healthcare optimization pathways</p>
+                            <div style="display: flex; margin-top: 20px; gap: 15px;">
+                                <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 6px;">
+                                    <div style="font-size: 1.2rem; font-weight: bold;">28%</div>
+                                    <div style="font-size: 0.7rem;">Avg. Cost Reduction</div>
+                                </div>
+                                <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 6px;">
+                                    <div style="font-size: 1.2rem; font-weight: bold;">42%</div>
+                                    <div style="font-size: 0.7rem;">Efficiency Gain</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Add mouse interaction for 3D effect
+            const infographic = container.querySelector('div > div');
+            container.addEventListener('mousemove', function(e) {
+                const xAxis = (container.offsetWidth / 2 - e.offsetX) / 25;
+                const yAxis = (container.offsetHeight / 2 - e.offsetY) / 25;
+                infographic.style.transform = `rotateX(${10 + yAxis}deg) rotateY(${-5 + xAxis}deg)`;
+            });
+            
+            container.addEventListener('mouseleave', function() {
+                infographic.style.transform = 'rotateX(10deg) rotateY(-5deg)';
+            });
+        }
+
+        // Simple Case Study Visualizations
+        function initCaseVisuals() {
+            const cases = [
+                { id: 'case1-visual', color: '#0a5c7f', values: [65, 80, 90, 95] },
+                { id: 'case2-visual', color: '#d87a2d', values: [78, 85, 92, 96] },
+                { id: 'case3-visual', color: '#0a5c7f', values: [72, 85, 92, 100] }
+            ];
+            
+            cases.forEach(caseStudy => {
+                const container = document.getElementById(caseStudy.id);
+                container.innerHTML = `
+                    <div style="width: 100%; height: 100%; position: relative; overflow: hidden; background: linear-gradient(135deg, ${caseStudy.color}55 0%, ${caseStudy.color}88 100%);">
+                        <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: flex-end; justify-content: space-around; padding: 0 20px;">
+                            ${caseStudy.values.map((value, i) => `
+                                <div style="width: 15%; background: white; border-radius: 4px 4px 0 0; animation: growBar ${0.5 + i*0.2}s ease-out forwards; opacity: 0; height: 0;" title="${value}%">
+                                    <div style="position: absolute; bottom: 100%; width: 100%; text-align: center; font-size: 0.7rem; color: white; margin-bottom: 5px;">${value}%</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                // Animate bars
+                setTimeout(() => {
+                    const bars = container.querySelectorAll('div > div > div');
+                    bars.forEach((bar, i) => {
+                        setTimeout(() => {
+                            bar.style.height = `${caseStudy.values[i]}%`;
+                            bar.style.opacity = '1';
+                        }, i * 200);
+                    });
+                }, 300);
+            });
+        }
+
+        // Animated Statistics Counter for About Section
+        function animateStats() {
+            const stat1 = document.getElementById('stat1');
+            const stat2 = document.getElementById('stat2');
+            const stat3 = document.getElementById('stat3');
+            
+            // Target values
+            const targets = [150, 420, 13];
+            const elements = [stat1, stat2, stat3];
+            
+            elements.forEach((element, index) => {
+                let current = 0;
+                const target = targets[index];
+                const increment = target / 50; // Adjust speed
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    element.textContent = Math.floor(current);
+                }, 30);
+            });
+        }
+
+        // Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const organization = document.getElementById('organization').value;
+            
+            // Show success message
+            alert(`Thank you, ${name} from ${organization}! We've received your inquiry and will contact you at ${email} within 24 hours.`);
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Initialize animations when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            init3DInfographic();
+            initCaseVisuals();
+            
+            // Add scroll effect to header
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                } else {
+                    header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+                }
+                
+                // Animate stats when About section is in view
+                const aboutSection = document.getElementById('about');
+                const aboutPosition = aboutSection.getBoundingClientRect();
+                
+                if (aboutPosition.top < window.innerHeight - 100) {
+                    // Trigger stat animation once
+                    if (!aboutSection.classList.contains('stats-animated')) {
+                        animateStats();
+                        aboutSection.classList.add('stats-animated');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
